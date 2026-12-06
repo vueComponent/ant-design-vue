@@ -16,10 +16,16 @@ describe('Flex', () => {
         return <Flex gap={100}>test</Flex>;
       },
     });
+    const wrapper3 = mount({
+      render() {
+        return <Flex gap="8px 16px">test</Flex>;
+      },
+    });
     expect(wrapper.classes('ant-flex')).toBeTruthy();
     expect(wrapper.find('.ant-flex-justify-center')).toBeTruthy();
     expect(wrapper2.classes('ant-flex')).toBeTruthy();
     expect(wrapper2.element.style.gap).toBe('100px');
+    expect(wrapper3.element.style.gap).toBe('8px 16px');
   });
 
   it('Component work', () => {

@@ -38,7 +38,7 @@ const AFlex = defineComponent({
       }
 
       if (gap && !isPresetSize(gap)) {
-        mergedStyle.gap = `${gap}px`;
+        mergedStyle.gap = typeof gap === 'number' ? `${gap}px` : gap;
       }
 
       return wrapSSR(

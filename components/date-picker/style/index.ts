@@ -26,6 +26,7 @@ export interface ComponentToken {
   presetsWidth: number;
   presetsMaxWidth: number;
   zIndexPopup: number;
+  cellHoverWithRangeBg: string;
 }
 
 export type PickerPanelToken = {
@@ -50,7 +51,10 @@ export type PickerPanelToken = {
 
 type PickerToken = InputToken<FullToken<'DatePicker'>> & PickerPanelToken;
 
-type SharedPickerToken = Omit<PickerToken, 'zIndexPopup' | 'presetsWidth' | 'presetsMaxWidth'>;
+type SharedPickerToken = Omit<
+  PickerToken,
+  'zIndexPopup' | 'presetsWidth' | 'presetsMaxWidth' | 'cellHoverWithRangeBg'
+>;
 
 const genPikerPadding = (
   token: PickerToken,
@@ -1397,7 +1401,9 @@ const genPickerStyle: GenerateStyle<PickerToken> = token => {
   ];
 };
 
-export const initPickerPanelToken = (token: TokenWithCommonCls<GlobalToken>): PickerPanelToken => {
+export const initPickerPanelToken = (
+  token: TokenWithCommonCls<GlobalToken> & { cellHoverWithRangeBg?: string },
+): PickerPanelToken => {
   const pickerTimePanelCellHeight = 28;
   const { componentCls, controlHeightLG, controlHeightSM, colorPrimary, paddingXXS } = token;
 
@@ -1408,7 +1414,8 @@ export const initPickerPanelToken = (token: TokenWithCommonCls<GlobalToken>): Pi
     pickerPanelCellWidth: controlHeightSM * 1.5,
     pickerPanelCellHeight: controlHeightSM,
     pickerDateHoverRangeBorderColor: new TinyColor(colorPrimary).lighten(20).toHexString(),
-    pickerBasicCellHoverWithRangeColor: new TinyColor(colorPrimary).lighten(35).toHexString(),
+    pickerBasicCellHoverWithRangeColor:
+      token.cellHoverWithRangeBg ?? new TinyColor(colorPrimary).lighten(35).toHexString(),
     pickerPanelWithoutTimeCellHeight: controlHeightLG * 1.65,
     pickerYearMonthCellWidth: controlHeightLG * 1.5,
     pickerTimePanelColumnHeight: pickerTimePanelCellHeight * 8,
@@ -1446,5 +1453,6 @@ export default genComponentStyleHook(
     presetsWidth: 120,
     presetsMaxWidth: 200,
     zIndexPopup: token.zIndexPopupBase + 50,
+    cellHoverWithRangeBg: new TinyColor(token.colorPrimary).lighten(35).toHexString(),
   }),
 );

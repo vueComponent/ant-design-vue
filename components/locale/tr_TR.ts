@@ -21,8 +21,12 @@ const localeValues: Locale = {
     filterConfirm: 'Tamam',
     filterReset: 'Sıfırla',
     filterEmptyText: 'Filtre yok',
+    filterCheckall: 'Tüm öğeleri seç',
+    filterSearchPlaceholder: 'Filtrelerde ara',
+    emptyText: 'Veri yok',
     selectAll: 'Tüm sayfayı seç',
     selectInvert: 'Tersini seç',
+    selectNone: 'Tüm verileri temizle',
     selectionAll: 'Tümünü seç',
     sortTitle: 'Sırala',
     expand: 'Satırı genişlet',
@@ -30,6 +34,11 @@ const localeValues: Locale = {
     triggerDesc: 'Azalan düzende sırala',
     triggerAsc: 'Artan düzende sırala',
     cancelSort: 'Sıralamayı kaldır',
+  },
+  Tour: {
+    Next: 'Sonraki',
+    Previous: 'Önceki',
+    Finish: 'Bitir',
   },
   Modal: {
     okText: 'Tamam',
@@ -126,6 +135,11 @@ const localeValues: Locale = {
   },
   Image: {
     preview: 'Önizleme',
+  },
+  QRCode: {
+    expired: 'QR kodunun süresi doldu',
+    refresh: 'Yenile',
+    scanned: 'Tarandı',
   },
 };
 

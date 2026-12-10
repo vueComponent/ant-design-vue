@@ -54,6 +54,7 @@ import {
   arrayType,
   someType,
   functionType,
+  eventType,
   objectType,
 } from '../_util/type';
 
@@ -163,7 +164,7 @@ export const tableProps = () => {
     locale: objectType<TableLocale>(),
 
     onChange:
-      functionType<
+      eventType<
         (
           pagination: TablePaginationConfig,
           filters: Record<string, FilterValue | null>,
@@ -284,7 +285,7 @@ const InternalTable = defineComponent({
       action: TableAction,
       reset = false,
     ) => {
-      const { pagination, scroll, onChange } = props;
+      const { pagination, scroll } = props;
       const changeInfo = {
         ...changeEventInfo,
         ...info,
@@ -310,7 +311,7 @@ const InternalTable = defineComponent({
         });
       }
 
-      onChange?.(changeInfo.pagination!, changeInfo.filters!, changeInfo.sorter!, {
+      emit('change', changeInfo.pagination!, changeInfo.filters!, changeInfo.sorter!, {
         currentDataSource: getFilterData(
           getSortData(rawData.value, changeInfo.sorterStates!, childrenColumnName.value),
           changeInfo.filterStates!,

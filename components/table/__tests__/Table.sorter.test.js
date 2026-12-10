@@ -118,6 +118,28 @@ describe('Table.sorter', () => {
     });
   });
 
+  // `<a-table v-bind="$attrs" @change="fn">` makes Vue's mergeProps pass `onChange` as an array
+  it('fires change event when onChange is an array of handlers', async () => {
+    const handleChange1 = jest.fn();
+    const handleChange2 = jest.fn();
+    const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const wrapper = mount(Table, getTableOptions({ onChange: [handleChange1, handleChange2] }, {}));
+
+    wrapper.find('.ant-table-column-sorters').trigger('click');
+    await asyncExpect(() => {
+      expect(handleChange1).toHaveBeenCalledTimes(1);
+      expect(handleChange2).toHaveBeenCalledTimes(1);
+      expect(handleChange1.mock.invocationCallOrder[0]).toBeLessThan(
+        handleChange2.mock.invocationCallOrder[0],
+      );
+      expect(handleChange1.mock.calls[0][2].order).toBe('ascend');
+      expect(handleChange2.mock.calls[0][2].order).toBe('ascend');
+      expect(handleChange2.mock.calls[0][3].action).toBe('sort');
+      expect(warnSpy).not.toHaveBeenCalledWith(expect.stringContaining('Invalid prop'));
+    });
+    warnSpy.mockRestore();
+  });
+
   it('fires change event', async () => {
     const handleChange = jest.fn();
     const wrapper = mount(Table, getTableOptions({ onChange: handleChange }, {}));

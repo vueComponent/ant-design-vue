@@ -212,7 +212,7 @@
     "mini-css-extract-plugin": "^2.4.5",
     "minimist": "^1.2.0",
     "mkdirp": "^0.5.1",
-    "mockdate": "^2.0.2",
+    "mockdate": "^3.0.0",
     "moment": "^2.29.1",
     "nprogress": "^0.2.0",
     "postcss": "^8.2.12",

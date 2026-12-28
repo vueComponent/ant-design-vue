@@ -13,6 +13,26 @@ import type {
 } from '../../_util/EventInterface';
 import BaseInput from '../../_util/BaseInput';
 
+/**
+ * Normalize a custom input callback into the event shape Select expects.
+ * Native inputs pass a DOM event, while components such as InputNumber call
+ * `onInput` with the raw text. Select always reads `event.target.value`.
+ *
+ * @param event DOM event or raw input value from a custom input element
+ * @returns Event-like object with `target.value`
+ */
+function normalizeInputEvent(event: any) {
+  if (event && typeof event === 'object' && event.target != null) {
+    return event;
+  }
+
+  return {
+    target: {
+      value: event == null ? '' : String(event),
+    },
+  };
+}
+
 export const inputProps = {
   inputRef: PropTypes.any,
   prefixCls: String,
@@ -126,7 +146,7 @@ const Input = defineComponent({
               }
             },
             onInput: (event: Event) => {
-              onChange(event);
+              onChange(normalizeInputEvent(event));
               if (onOriginInput) {
                 onOriginInput(event);
               }

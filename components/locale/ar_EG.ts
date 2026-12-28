@@ -1,46 +1,24 @@
-import CalendarLocale from '../vc-picker/locale/ar_EG';
-import TimePickerLocale from '../time-picker/locale/ar_EG';
-import type { Locale } from './interface';
+/* eslint-disable no-template-curly-in-string */
+import Pagination from '../vc-pagination/locale/ar_EG';
+import DatePicker from '../date-picker/locale/ar_EG';
+import TimePicker from '../time-picker/locale/ar_EG';
+import Calendar from '../calendar/locale/ar_EG';
+import type { Locale } from '../locale-provider';
 
-const typeTemplate = '${label} ليس ${type} صحيحًا';
+const typeTemplate = 'ليس ${label} من نوع ${type} صالحًا';
 
 const localeValues: Locale = {
-  locale: 'ar-eg',
-  Pagination: {
-    items_per_page: '/ صفحة',
-    jump_to: 'انتقل إلى',
-    jump_to_confirm: 'تأكيد',
-    page: '',
-    prev_page: 'الصفحة السابقة',
-    next_page: 'الصفحة التالية',
-    prev_5: 'الخمسة السابقين',
-    next_5: 'الخمسة التاليين',
-    prev_3: 'الثلاثة السابقين',
-    next_3: 'الثلاثة التاليين',
-    page_size: 'حجم الصفحة',
-  },
-  DatePicker: {
-    lang: {
-      placeholder: 'اختيار التاريخ',
-      rangePlaceholder: ['البداية', 'النهاية'],
-      ...CalendarLocale,
-    },
-    timePickerLocale: {
-      ...TimePickerLocale,
-    },
-  },
-  TimePicker: {
-    placeholder: 'اختيار الوقت',
-  },
-  Calendar: {
-    ...CalendarLocale,
-  },
+  locale: 'ar',
+  Pagination,
+  DatePicker,
+  TimePicker,
+  Calendar,
   global: {
-    placeholder: 'الرجاء الاختيار',
+    placeholder: 'يرجى التحديد',
   },
   Table: {
-    filterTitle: 'تصفية القائمة',
-    filterConfirm: 'موافق',
+    filterTitle: 'الفلاتر',
+    filterConfirm: 'تأكيد',
     filterReset: 'إعادة ضبط',
     filterEmptyText: 'لا توجد فلاتر',
     filterCheckall: 'تحديد كل العناصر',
@@ -63,12 +41,12 @@ const localeValues: Locale = {
     Finish: 'إنهاء',
   },
   Modal: {
-    okText: 'موافق',
+    okText: 'تأكيد',
     cancelText: 'إلغاء',
-    justOkText: 'موافق',
+    justOkText: 'تأكيد',
   },
   Popconfirm: {
-    okText: 'موافق',
+    okText: 'تأكيد',
     cancelText: 'إلغاء',
   },
   Transfer: {
@@ -84,10 +62,10 @@ const localeValues: Locale = {
     selectInvert: 'عكس تحديد الصفحة الحالية',
   },
   Upload: {
-    uploading: 'جاري الرفع',
-    removeFile: 'إزالة الملف',
+    uploading: 'جاري الرفع...',
+    removeFile: 'احذف الملف',
     uploadError: 'مشكلة في الرفع',
-    previewFile: 'معاينة الملف',
+    previewFile: 'استعرض الملف',
     downloadFile: 'تحميل الملف',
   },
   Empty: {

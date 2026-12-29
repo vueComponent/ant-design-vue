@@ -111,10 +111,10 @@ const localeValues: Locale = {
         hex: typeTemplate,
       },
       string: {
-        len: 'يجب أن يكون ${label} بطول ${len} حرفًا',
-        min: 'يجب أن يكون ${label} على الأقل ${min} حرفًا',
-        max: 'يجب ألا يزيد ${label} عن ${max} حرفًا',
-        range: 'يجب أن يكون ${label} بين ${min} و${max} حرفًا',
+        len: 'يجب أن يكون عدد أحرف ${label} ${len}',
+        min: 'يجب ألا يقل عدد أحرف ${label} عن ${min}',
+        max: 'يجب ألا يزيد عدد أحرف ${label} عن ${max}',
+        range: 'يجب أن يكون عدد أحرف ${label} بين ${min} و${max}',
       },
       number: {
         len: 'يجب أن يساوي ${label} القيمة ${len}',
@@ -123,10 +123,10 @@ const localeValues: Locale = {
         range: 'يجب أن يكون ${label} بين ${min} و${max}',
       },
       array: {
-        len: 'يجب أن يحتوي ${label} على ${len} عنصرًا',
-        min: 'يجب أن يحتوي ${label} على الأقل على ${min} عنصرًا',
-        max: 'يجب أن يحتوي ${label} على الأكثر على ${max} عنصرًا',
-        range: 'يجب أن يحتوي ${label} على ما بين ${min} و${max} عنصرًا',
+        len: 'يجب أن يكون عدد عناصر ${label} ${len}',
+        min: 'يجب ألا يقل عدد عناصر ${label} عن ${min}',
+        max: 'يجب ألا يزيد عدد عناصر ${label} عن ${max}',
+        range: 'يجب أن يكون عدد عناصر ${label} بين ${min} و${max}',
       },
       pattern: {
         mismatch: 'لا يتطابق ${label} مع ${pattern}',

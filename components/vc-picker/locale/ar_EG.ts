@@ -3,7 +3,7 @@ import type { Locale } from '../interface';
 const locale: Locale = {
   locale: 'ar_EG',
   today: 'اليوم',
-  now: 'الأن',
+  now: 'الآن',
   backToToday: 'العودة إلى اليوم',
   ok: 'تأكيد',
   clear: 'مسح',
@@ -11,6 +11,7 @@ const locale: Locale = {
   year: 'السنة',
   timeSelect: 'اختيار الوقت',
   dateSelect: 'اختيار التاريخ',
+  weekSelect: 'اختيار الأسبوع',
   monthSelect: 'اختيار الشهر',
   yearSelect: 'اختيار السنة',
   decadeSelect: 'اختيار العقد',
@@ -20,13 +21,13 @@ const locale: Locale = {
   dateTimeFormat: 'M/D/YYYY HH:mm:ss',
   monthBeforeYear: true,
   previousMonth: 'الشهر السابق (PageUp)',
-  nextMonth: 'الشهر التالى(PageDown)',
+  nextMonth: 'الشهر التالي (PageDown)',
   previousYear: 'العام السابق (Control + left)',
-  nextYear: 'العام التالى (Control + right)',
+  nextYear: 'العام التالي (Control + right)',
   previousDecade: 'العقد السابق',
-  nextDecade: 'العقد التالى',
+  nextDecade: 'العقد التالي',
   previousCentury: 'القرن السابق',
-  nextCentury: 'القرن التالى',
+  nextCentury: 'القرن التالي',
 };
 
 export default locale;
